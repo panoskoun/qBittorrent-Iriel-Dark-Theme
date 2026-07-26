@@ -19,10 +19,7 @@ jobs:
           version: "6.6"
           modules: "qtbase"
       - name: Build theme
-        run: |
-          python tools/build.py
-          rcc -binary -o iriel.qbtheme resources.qrc
-          rm resources.qrc
+        run: python tools/build.py
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:

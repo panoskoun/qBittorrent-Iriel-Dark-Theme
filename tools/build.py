@@ -8,7 +8,6 @@ import json
 import os
 import argparse
 import subprocess
-import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -100,12 +99,212 @@ def generate_webui_css(tokens):
   --orange: {p['semantic']['orange']};
   --red: {p['semantic']['red']};
   --purple: {p['semantic']['purple']};
+  --radius: 6px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }}
 
-/* TODO: Full WebUI CSS will be added in Task 4 */
+/* ===== Base ===== */
+* {{
+  scrollbar-width: thin;
+  scrollbar-color: var(--gray-300) transparent;
+}}
+
 body {{
   background-color: var(--bg-100);
   color: var(--gray-1000);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+}}
+
+a {{
+  color: var(--accent-blue);
+  text-decoration: none;
+}}
+
+a:hover {{
+  text-decoration: underline;
+}}
+
+/* ===== Navigation / Sidebar ===== */
+.nav, .sidebar, [class*="Menu"], [class*="Navigation"] {{
+  background-color: var(--bg-100);
+  border-right: 1px solid var(--gray-300);
+}}
+
+.nav a, .sidebar a {{
+  color: var(--gray-900);
+}}
+
+.nav a:hover, .sidebar a:hover {{
+  color: var(--gray-1000);
+  background-color: var(--gray-100);
+}}
+
+.nav a.active, .sidebar a.active {{
+  color: var(--accent-blue);
+  background-color: var(--gray-100);
+}}
+
+/* ===== Torrent Table ===== */
+table, .dynamicTable, [class*="Table"] {{
+  background-color: var(--bg-200);
+  border-collapse: collapse;
+}}
+
+th, [class*="Table"] th {{
+  background-color: var(--bg-100);
+  border-bottom: 1px solid var(--gray-300);
+  color: var(--gray-900);
+  font-weight: 600;
+  font-size: 12px;
+  padding: 8px 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}}
+
+td, [class*="Table"] td {{
+  border-bottom: 1px solid var(--gray-100);
+  padding: 6px 12px;
+  color: var(--gray-1000);
+}}
+
+tr:hover td {{
+  background-color: var(--gray-100);
+}}
+
+tr.selected td {{
+  background-color: var(--gray-200);
+}}
+
+/* ===== Buttons ===== */
+button, .btn, [class*="Button"] {{
+  background-color: var(--gray-200);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  color: var(--gray-1000);
+  padding: 6px 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  cursor: pointer;
+  min-height: 32px;
+}}
+
+button:hover, .btn:hover {{
+  background-color: var(--gray-300);
+  border-color: var(--gray-500);
+}}
+
+button:active, .btn:active {{
+  background-color: var(--gray-100);
+}}
+
+button.primary, .btn-primary {{
+  background-color: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}}
+
+button.primary:hover, .btn-primary:hover {{
+  background-color: var(--accent-blue-soft);
+}}
+
+/* ===== Forms ===== */
+input, select, textarea {{
+  background-color: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  color: var(--gray-1000);
+  padding: 6px 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  min-height: 32px;
+}}
+
+input:focus, select:focus, textarea:focus {{
+  border-color: var(--accent-blue);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--accent-blue);
+}}
+
+input::placeholder {{
+  color: var(--gray-600);
+}}
+
+/* ===== Status Indicators ===== */
+.status-downloading, [class*="downloading"] {{
+  color: var(--green);
+}}
+
+.status-uploading, [class*="uploading"] {{
+  color: var(--accent-blue);
+}}
+
+.status-error, [class*="error"] {{
+  color: var(--red);
+}}
+
+.status-stalled, [class*="stalled"] {{
+  color: var(--orange);
+}}
+
+.status-checking, [class*="checking"], [class*="queued"] {{
+  color: var(--purple);
+}}
+
+/* ===== Progress Bar ===== */
+progress, [class*="Progress"] {{
+  background-color: var(--gray-100);
+  border-radius: 2px;
+  height: 4px;
+}}
+
+progress::-webkit-progress-bar {{
+  background-color: var(--gray-100);
+  border-radius: 2px;
+}}
+
+progress::-webkit-progress-value {{
+  background-color: var(--accent-blue);
+  border-radius: 2px;
+}}
+
+/* ===== Modal / Dialog ===== */
+.modal, [class*="Modal"], [class*="Dialog"] {{
+  background-color: var(--bg-100);
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}}
+
+.modal-header, [class*="ModalHeader"] {{
+  border-bottom: 1px solid var(--gray-300);
+  padding: 16px;
+}}
+
+.modal-body {{
+  padding: 16px;
+}}
+
+.modal-footer {{
+  border-top: 1px solid var(--gray-300);
+  padding: 12px 16px;
+}}
+
+/* ===== Dropdown / Context Menu ===== */
+.dropdown, [class*="Dropdown"], [class*="ContextMenu"] {{
+  background-color: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}}
+
+/* ===== Filter/Search bar ===== */
+[class*="filter"], [class*="search"], [class*="Filter"], [class*="Search"] {{
+  background-color: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
 }}
 """
     out_dir = os.path.join(ROOT, "src", "webui")
@@ -153,9 +352,10 @@ def build_qbtheme():
     result = subprocess.run([rcc_bin, "-binary", "-o", output_path, qrc_path])
     if result.returncode == 0:
         print(f"Generated: {output_path}")
+        os.remove(qrc_path)
     else:
         print(f"ERROR: rcc failed with code {result.returncode}")
-    os.remove(qrc_path)
+        os.remove(qrc_path)
 
 def main():
     parser = argparse.ArgumentParser(description="Build Iriel theme")

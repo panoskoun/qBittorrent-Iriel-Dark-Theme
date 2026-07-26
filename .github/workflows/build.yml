@@ -21,19 +21,6 @@ jobs:
           modules: "qtbase"
       - name: Generate theme files
         run: python tools/build.py
-      - name: Bundle .qbtheme
-        run: |
-          rcc -binary -o iriel.qbtheme resources.qrc 2>/dev/null || \
-          python -c "
-          import subprocess, os
-          with open('resources.qrc', 'w') as f:
-              f.write('''<!DOCTYPE RCC><RCC version=\"1.0\">
-          <qresource>
-              <file alias=\"stylesheet.qss\">src/desktop/stylesheet.qss</file>
-              <file alias=\"config.json\">src/desktop/config.json</file>
-          </qresource>
-      </RCC>''')
-          " && python tools/build.py
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:

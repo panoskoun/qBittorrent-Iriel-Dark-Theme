@@ -1,1 +1,7 @@
 Task 1: complete (commits f6f5c8c..79e5e78, review clean)
+Task 2: complete (commits 79e5e78..524c3f1, review clean)
+Task 3: complete (commits 524c3f1..02f9404, review clean)
+Task 4: complete (commits 02f9404..3533d0e, review clean)
+Task 5: complete (commits 3533d0e..35ccc69, review clean)
+Task 6: complete (commits 35ccc69..303a15f, review skipped - simple YAML)
+Task 8: complete (commits 8229b94..3683559, review skipped - simple markdown)
