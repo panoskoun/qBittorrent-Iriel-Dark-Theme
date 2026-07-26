@@ -1,17 +1,33 @@
 {
-  "_comment": "Iriel color tokens — single source of truth",
+  "name": "Iriel Dark",
   "version": "1.0.0",
-  "colors": {
-    "background": "#1a1b1e",
-    "surface": "#25262b",
-    "surfaceAlt": "#2c2e33",
-    "border": "#373a40",
-    "textPrimary": "#c1c2c5",
-    "textSecondary": "#909296",
-    "accent": "#4c6ef5",
-    "accentHover": "#5c7cfa",
-    "success": "#40c057",
-    "warning": "#fab005",
-    "error": "#fa5252"
+  "description": "Vercel Geist-inspired dark theme for qBittorrent",
+  "palette": {
+    "background": {
+      "100": "#0a0a0a",
+      "200": "#000000"
+    },
+    "gray": {
+      "100": "#1a1a1a",
+      "200": "#1f1f1f",
+      "300": "#292929",
+      "400": "#2e2e2e",
+      "500": "#454545",
+      "600": "#878787",
+      "700": "#8f8f8f",
+      "800": "#7d7d7d",
+      "900": "#a1a1a1",
+      "1000": "#ededed"
+    },
+    "accent": {
+      "blue": "#0070f3",
+      "blueSoft": "#0047a1"
+    },
+    "semantic": {
+      "green": "#3fb950",
+      "orange": "#d29922",
+      "red": "#f85149",
+      "purple": "#bc8cff"
+    }
   }
 }
