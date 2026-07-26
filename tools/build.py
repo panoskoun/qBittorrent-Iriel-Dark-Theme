@@ -367,7 +367,6 @@ def build_qbtheme(tokens, variant=None):
         "-base-dir", base_dir,
         "-icons-dir", icons_dir,
         "-config", config_file,
-        "-dir-prefix", "uitheme",
     ]
     result = subprocess.run(cmd)
     sys.exit(result.returncode)

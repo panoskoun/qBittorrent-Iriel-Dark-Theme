@@ -65,10 +65,7 @@ def build_qbtheme(output, style, base_dir, icons_dir, config_file, files, dir_pr
         for alias, path in resource_files:
             rcc.write(f'\t\t<file alias=\'{alias}\'>{path}</file>\n')
         rcc.write('\t</qresource>\n')
-        if dir_prefix:
-            rcc.write(f'\t<qresource prefix=\'{dir_prefix}\'>\n')
-        else:
-            rcc.write('\t<qresource>\n')
+        rcc.write('\t<qresource>\n')
         rcc.write(f'\t\t<file alias=\'stylesheet.qss\'>{os.path.join(base_dir, style)}</file>\n')
         for icon in icon_files:
             rcc.write(f'\t\t<file alias=\'icons/{os.path.split(icon)[1]}\'>{icon}</file>\n')
@@ -109,7 +106,7 @@ def main():
     parser.add_argument("-style", type=str, default="stylesheet.qss", help="Stylesheet file")
     parser.add_argument("-base-dir", type=str, default=".", dest="baseDir", help="Base directory")
     parser.add_argument("-icons-dir", type=str, dest="iconsDir", default="", help="Icons directory")
-    parser.add_argument("-dir-prefix", type=str, default="uitheme", dest="dirPrefix", help="Resource prefix")
+    parser.add_argument("-dir-prefix", type=str, default="", dest="dirPrefix", help="Resource prefix")
     parser.add_argument("-config", type=str, dest="configFile", default=None, help="config.json file")
     parser.add_argument("-find-files", action="store_true", dest="findFiles", help="Find files referenced in QSS")
     parser.add_argument("files", metavar="files", type=str, nargs="*", default=["*"], help="Files to include")
