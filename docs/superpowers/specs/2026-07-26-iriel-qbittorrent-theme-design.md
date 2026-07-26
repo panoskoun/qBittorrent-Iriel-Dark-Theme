@@ -42,8 +42,8 @@ iriel/
 │   └── webui/
 │       └── iriel-webui.css  # Standalone CSS for WebUI
 ├── tools/
-│   ├── build.py             # Python build script (token compilation, QSS/CSS gen)
-│   ├── make-resource.py     # .qbtheme bundler (from qbt-theme)
+│   ├── build.py             # Python build script (token compilation, QSS/CSS gen, .qbtheme bundling)
+│   ├── make-resource.py     # .qbtheme bundler (from qbt-theme, uses uitheme prefix)
 │   └── rcc/                 # Qt6 rcc binary (bundled for portability)
 ├── screenshots/
 │   ├── desktop.png
@@ -62,9 +62,11 @@ iriel/
 The `.qbtheme` bundle contains:
 - `config.json` — Maps palette to Qt QPalette color roles and qBittorrent-specific colors (transfer list states, log levels)
 - `stylesheet.qss` — Qt stylesheet covering all major widget groups: menus, toolbar, status bar, transfer list, tabs, scrollbars, dialogs, buttons, inputs
-- `icons/` — Custom SVG icons (white/grayscale for dark backgrounds, optional)
+- `icons/` — Custom SVG icons using qBittorrent's standard icon names (e.g., `download.svg`, `configure.svg`, `task-complete.svg`)
 
 QSS targets: `QMainWindow`, `QMenuBar`, `QMenu`, `QToolBar`, `QStatusBar`, `QTreeView` (transfer list), `QTabWidget`, `QScrollBar`, `QPushButton`, `QLineEdit`, `QComboBox`, `QProgressBar`, `QSplitter`, `QCheckBox`, `QRadioButton`, and their hover/active/disabled states.
+
+Icons are bundled at the `uitheme` resource prefix (`:/uitheme/icons/`) so qBittorrent's icon lookup system can find them by their standard names.
 
 ## WebUI Theme (CSS)
 
@@ -80,12 +82,11 @@ Same token source ensures visual consistency with desktop theme.
 | Step | Tool | Output |
 |------|------|--------|
 | Compile tokens | `build.py` | `config.json` + CSS variables |
-| Generate QSS | `build.py` | `stylesheet.qss` (if templated) |
 | Generate WebUI CSS | `build.py` | `iriel-webui.css` |
-| Package .qbtheme | `rcc` | `iriel.qbtheme` |
+| Package .qbtheme | `build.py --qbtheme-only` → `make-resource.py` → `rcc` | `iriel.qbtheme` |
 | Release | GitHub Actions | `.qbtheme` + `.css` attached to release |
 
-Local development: `just build` (or `make build`).
+Local development: `just build` (or `python tools/build.py`).
 CI: GitHub Actions workflows build on push to main and publish on tagged releases.
 
 ## Skills for Maintenance
@@ -96,8 +97,6 @@ CI: GitHub Actions workflows build on push to main and publish on tagged release
 
 ## Future Considerations
 
-- Custom SVG icon set replacing default icons with Geist-style line icons
-- Multiple accent color variants (green, purple, etc.)
 - Light theme variant
 
 ## Scope
