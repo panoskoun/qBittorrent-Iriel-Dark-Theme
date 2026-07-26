@@ -19,7 +19,7 @@ qbtheme:
     python tools/build.py --qbtheme-only
 
 # Build everything including qbtheme
-all: qbtheme
+all: build qbtheme
 
 # Clean build artifacts
 clean:

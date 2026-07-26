@@ -53,7 +53,7 @@ def build_qbtheme(output, style, base_dir, icons_dir, config_file, files, dir_pr
     icon_files = []
     if icons_dir:
         icons_dir = os.path.abspath(icons_dir)
-        icon_files = glob.glob(os.path.join(icons_dir, "*"))
+        icon_files = [f for f in glob.glob(os.path.join(icons_dir, "*")) if f.endswith(".svg")]
 
     qrc_path = os.path.join(base_dir, "resources.qrc")
     with open(qrc_path, "w") as rcc:
