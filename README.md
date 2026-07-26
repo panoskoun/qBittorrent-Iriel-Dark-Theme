@@ -78,7 +78,7 @@ iriel/
 │   ├── desktop/          # Desktop theme files
 │   │   ├── stylesheet.qss
 │   │   ├── config.json
-│   │   └── icons/        # SVG icon set
+│   │   └── icons/        # SVG icon set (sourced from supericons.dev)
 │   └── webui/            # WebUI theme
 │       └── iriel-webui.css
 ├── tools/                # Build tooling
