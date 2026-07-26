@@ -10,6 +10,13 @@ build-desktop:
 build-webui:
     python tools/build.py --webui-only
 
+# Build .qbtheme bundle (requires rcc)
+qbtheme: build
+    python tools/build.py --qbtheme-only
+
+# Build everything including qbtheme
+all: build qbtheme
+
 # Clean build artifacts
 clean:
     rm -f iriel.qbtheme src/desktop/config.json src/webui/iriel-webui.css resources.qrc

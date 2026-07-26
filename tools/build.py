@@ -115,19 +115,69 @@ body {{
         f.write(css)
     print(f"Generated: {out_path}")
 
+def build_qbtheme():
+    """Bundle desktop files into .qbtheme using rcc"""
+    qrc_path = os.path.join(ROOT, "resources.qrc")
+    output_path = os.path.join(ROOT, "iriel.qbtheme")
+
+    qrc_content = """<!DOCTYPE RCC><RCC version="1.0">
+    <qresource>
+        <file alias="stylesheet.qss">src/desktop/stylesheet.qss</file>
+        <file alias="config.json">src/desktop/config.json</file>
+    </qresource>
+</RCC>"""
+
+    with open(qrc_path, "w") as f:
+        f.write(qrc_content)
+
+    rcc_paths = [
+        os.path.join(ROOT, "tools", "rcc", "rcc"),
+        os.path.join(ROOT, "tools", "rcc", "rcc.exe"),
+        "rcc"
+    ]
+
+    rcc_bin = None
+    for p in rcc_paths:
+        try:
+            subprocess.run([p, "--version"], capture_output=True)
+            rcc_bin = p
+            break
+        except FileNotFoundError:
+            continue
+
+    if not rcc_bin:
+        print("WARNING: rcc not found. Skip .qbtheme generation.")
+        os.remove(qrc_path)
+        return
+
+    result = subprocess.run([rcc_bin, "-binary", "-o", output_path, qrc_path])
+    if result.returncode == 0:
+        print(f"Generated: {output_path}")
+    else:
+        print(f"ERROR: rcc failed with code {result.returncode}")
+    os.remove(qrc_path)
+
 def main():
     parser = argparse.ArgumentParser(description="Build Iriel theme")
     parser.add_argument("--desktop-only", action="store_true")
     parser.add_argument("--webui-only", action="store_true")
+    parser.add_argument("--qbtheme-only", action="store_true")
     args = parser.parse_args()
 
     tokens = load_tokens()
     print(f"Building Iriel v{tokens['version']} — {tokens['description']}")
 
+    if args.qbtheme_only:
+        build_qbtheme()
+        return
+
     if not args.webui_only:
         generate_config_json(tokens)
     if not args.desktop_only:
         generate_webui_css(tokens)
+
+    if not (args.desktop_only or args.webui_only or args.qbtheme_only):
+        build_qbtheme()
 
     print("Build complete.")
 
