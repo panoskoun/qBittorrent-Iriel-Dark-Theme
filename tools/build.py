@@ -8,6 +8,7 @@ import json
 import os
 import argparse
 import subprocess
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -314,3 +315,63 @@ progress::-webkit-progress-value {{
   border: 1px solid var(--gray-300);
   border-radius: var(--radius);
 }}
+"""
+    return css
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Build script for Iriel theme")
+    parser.add_argument("--variant", type=str, default=None, help="Accent color variant")
+    parser.add_argument("--qbtheme-only", action="store_true", help="Build config, CSS, and .qbtheme bundle")
+    parser.add_argument("--desktop-only", action="store_true", help="Build only desktop config.json")
+    parser.add_argument("--webui-only", action="store_true", help="Build only WebUI CSS")
+    args = parser.parse_args()
+
+    tokens = load_tokens()
+
+    if args.qbtheme_only:
+        generate_config_json(tokens, args.variant)
+        generate_webui_css(tokens, args.variant)
+        build_qbtheme(tokens, args.variant)
+    elif args.desktop_only:
+        generate_config_json(tokens, args.variant)
+    elif args.webui_only:
+        generate_webui_css(tokens, args.variant)
+    else:
+        generate_config_json(tokens, args.variant)
+        generate_webui_css(tokens, args.variant)
+
+
+def build_qbtheme(tokens, variant=None):
+    base_dir = os.path.join(ROOT, "src", "desktop")
+    style = os.path.join(base_dir, "stylesheet.qss")
+    icons_dir = os.path.join(base_dir, "icons")
+    config_file = os.path.join(base_dir, "config.json")
+    output = os.path.join(ROOT, "iriel.qbtheme")
+
+    if not os.path.exists(style):
+        print(f"ERROR: stylesheet not found: {style}")
+        sys.exit(1)
+    if not os.path.exists(config_file):
+        print(f"ERROR: config.json not found: {config_file}")
+        sys.exit(1)
+    if not os.path.exists(icons_dir):
+        print(f"ERROR: icons directory not found: {icons_dir}")
+        sys.exit(1)
+
+    cmd = [
+        sys.executable,
+        os.path.join(ROOT, "tools", "make-resource.py"),
+        "-output", output,
+        "-style", style,
+        "-base-dir", base_dir,
+        "-icons-dir", icons_dir,
+        "-config", config_file,
+        "-dir-prefix", "uitheme",
+    ]
+    result = subprocess.run(cmd)
+    sys.exit(result.returncode)
+
+
+if __name__ == "__main__":
+    main()
