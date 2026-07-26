@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Qt6 rcc
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.6"
+          modules: "qtbase"
+      - name: Build theme
+        run: |
+          python tools/build.py
+          rcc -binary -o iriel.qbtheme resources.qrc
+          rm resources.qrc
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            iriel.qbtheme
+            src/webui/iriel-webui.css
+          generate_release_notes: true
