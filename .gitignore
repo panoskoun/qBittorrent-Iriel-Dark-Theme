@@ -1,0 +1,15 @@
+# Build artifacts
+*.qbtheme
+resources.qrc
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

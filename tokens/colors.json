@@ -1,0 +1,17 @@
+{
+  "_comment": "Iriel color tokens — single source of truth",
+  "version": "1.0.0",
+  "colors": {
+    "background": "#1a1b1e",
+    "surface": "#25262b",
+    "surfaceAlt": "#2c2e33",
+    "border": "#373a40",
+    "textPrimary": "#c1c2c5",
+    "textSecondary": "#909296",
+    "accent": "#4c6ef5",
+    "accentHover": "#5c7cfa",
+    "success": "#40c057",
+    "warning": "#fab005",
+    "error": "#fa5252"
+  }
+}
