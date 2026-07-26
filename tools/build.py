@@ -15,8 +15,15 @@ def load_tokens():
     with open(os.path.join(ROOT, "tokens", "colors.json")) as f:
         return json.load(f)
 
-def generate_config_json(tokens):
+def resolve_accent(tokens, variant):
+    variants = tokens.get("variants", {})
+    if variant in variants:
+        return variants[variant]["accent"]
+    return tokens["palette"]["accent"]
+
+def generate_config_json(tokens, variant=None):
     p = tokens["palette"]
+    accent = resolve_accent(tokens, variant) if variant else p["accent"]
     config = {
         "colors": {
             "Palette.Window": p["background"]["100"],
@@ -27,12 +34,12 @@ def generate_config_json(tokens):
             "Palette.ToolTipBase": p["gray"]["200"],
             "Palette.ToolTipText": p["gray"]["1000"],
             "Palette.BrightText": p["gray"]["1000"],
-            "Palette.Highlight": p["accent"]["blue"],
+            "Palette.Highlight": accent["blue"],
             "Palette.HighlightedText": "#ffffff",
             "Palette.Button": p["gray"]["200"],
             "Palette.ButtonText": p["gray"]["1000"],
-            "Palette.Link": p["accent"]["blue"],
-            "Palette.LinkVisited": p["accent"]["blueSoft"],
+            "Palette.Link": accent["blue"],
+            "Palette.LinkVisited": accent["blueSoft"],
             "Palette.Light": p["gray"]["100"],
             "Palette.Midlight": p["gray"]["200"],
             "Palette.Mid": p["gray"]["300"],
@@ -43,13 +50,13 @@ def generate_config_json(tokens):
             "Palette.HighlightedTextDisabled": p["gray"]["600"],
             "Palette.ButtonTextDisabled": p["gray"]["600"],
             "Log.Normal": p["gray"]["1000"],
-            "Log.Info": p["accent"]["blue"],
+            "Log.Info": accent["blue"],
             "Log.Warning": p["semantic"]["orange"],
             "Log.Critical": p["semantic"]["red"],
             "Log.Time": p["gray"]["600"],
             "TransferList.Downloading": p["semantic"]["green"],
             "TransferList.StalledDownloading": p["semantic"]["orange"],
-            "TransferList.Uploading": p["accent"]["blue"],
+            "TransferList.Uploading": accent["blue"],
             "TransferList.StalledUploading": p["gray"]["600"],
             "TransferList.PausedDownloading": p["semantic"]["orange"],
             "TransferList.PausedUploading": p["gray"]["700"],
@@ -59,9 +66,9 @@ def generate_config_json(tokens):
             "TransferList.QueuedDownloading": p["semantic"]["purple"],
             "TransferList.QueuedUploading": p["semantic"]["purple"],
             "TransferList.MissingFiles": p["semantic"]["red"],
-            "TransferList.Moving": p["accent"]["blue"],
+            "TransferList.Moving": accent["blue"],
             "TransferList.ForcedDownloading": p["semantic"]["green"],
-            "TransferList.ForcedUploading": p["accent"]["blue"],
+            "TransferList.ForcedUploading": accent["blue"],
             "TransferList.DownloadingMetadata": p["semantic"]["green"],
             "TransferList.Allocating": p["semantic"]["purple"],
             "TransferList.CheckingResumeData": p["semantic"]["purple"]
@@ -75,8 +82,9 @@ def generate_config_json(tokens):
         json.dump(config, f, indent=2)
     print(f"Generated: {out_path}")
 
-def generate_webui_css(tokens):
+def generate_webui_css(tokens, variant=None):
     p = tokens["palette"]
+    accent = resolve_accent(tokens, variant) if variant else p["accent"]
     css = f"""/* Iriel — Vercel Geist Dark theme for qBittorrent WebUI */
 /* Generated from tokens/colors.json — do not edit directly */
 
@@ -93,8 +101,8 @@ def generate_webui_css(tokens):
   --gray-800: {p['gray']['800']};
   --gray-900: {p['gray']['900']};
   --gray-1000: {p['gray']['1000']};
-  --accent-blue: {p['accent']['blue']};
-  --accent-blue-soft: {p['accent']['blueSoft']};
+  --accent-blue: {accent['blue']};
+  --accent-blue-soft: {accent['blueSoft']};
   --green: {p['semantic']['green']};
   --orange: {p['semantic']['orange']};
   --red: {p['semantic']['red']};
@@ -319,11 +327,18 @@ def build_qbtheme():
     qrc_path = os.path.join(ROOT, "resources.qrc")
     output_path = os.path.join(ROOT, "iriel.qbtheme")
 
-    qrc_content = """<!DOCTYPE RCC><RCC version="1.0">
+    icons_dir = os.path.join(ROOT, "src", "desktop", "icons")
+    icon_files = ""
+    if os.path.isdir(icons_dir):
+        for f in sorted(os.listdir(icons_dir)):
+            if f.endswith(".svg"):
+                icon_files += f'        <file alias="icons/{f}">src/desktop/icons/{f}</file>\n'
+
+    qrc_content = f"""<!DOCTYPE RCC><RCC version="1.0">
     <qresource>
         <file alias="stylesheet.qss">src/desktop/stylesheet.qss</file>
         <file alias="config.json">src/desktop/config.json</file>
-    </qresource>
+{icon_files}    </qresource>
 </RCC>"""
 
     with open(qrc_path, "w") as f:
@@ -362,6 +377,7 @@ def main():
     parser.add_argument("--desktop-only", action="store_true")
     parser.add_argument("--webui-only", action="store_true")
     parser.add_argument("--qbtheme-only", action="store_true")
+    parser.add_argument("--variant", type=str, default=None, help="Accent color variant (blue, green, purple, orange, red)")
     args = parser.parse_args()
 
     tokens = load_tokens()
@@ -372,9 +388,9 @@ def main():
         return
 
     if not args.webui_only:
-        generate_config_json(tokens)
+        generate_config_json(tokens, args.variant)
     if not args.desktop_only:
-        generate_webui_css(tokens)
+        generate_webui_css(tokens, args.variant)
 
     if not (args.desktop_only or args.webui_only or args.qbtheme_only):
         build_qbtheme()

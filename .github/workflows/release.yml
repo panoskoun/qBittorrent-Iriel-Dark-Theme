@@ -8,6 +8,9 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        variant: [blue, green, purple, orange, red]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,7 +22,7 @@ jobs:
           version: "6.6"
           modules: "qtbase"
       - name: Build theme
-        run: python tools/build.py
+        run: python tools/build.py --variant ${{ matrix.variant }}
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:

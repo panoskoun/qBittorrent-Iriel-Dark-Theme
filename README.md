@@ -56,6 +56,7 @@ sub_filter_once on;
 
 ```bash
 just build       # Generate config.json and WebUI CSS from tokens
+just build-variant blue   # Build with a specific accent variant (blue, green, purple, orange, red)
 just qbtheme     # Build .qbtheme bundle (requires rcc)
 just all         # Full build
 ```
@@ -64,6 +65,7 @@ Or manually:
 
 ```bash
 python tools/build.py
+python tools/build.py --variant green
 ```
 
 ### Project Structure
@@ -75,12 +77,15 @@ iriel/
 ├── src/
 │   ├── desktop/          # Desktop theme files
 │   │   ├── stylesheet.qss
-│   │   └── config.json
+│   │   ├── config.json
+│   │   └── icons/        # SVG icon set
 │   └── webui/            # WebUI theme
 │       └── iriel-webui.css
 ├── tools/                # Build tooling
 │   ├── build.py
-│   └── make-resource.py
+│   ├── make-resource.py
+│   └── rcc/                 # Qt6 rcc binary (bundled for portability)
+├── screenshots/
 ├── .github/workflows/    # CI/CD
 ├── justfile              # Build automation
 └── README.md

@@ -2,6 +2,10 @@
 build:
     python tools/build.py
 
+# Build with accent variant (blue, green, purple, orange, red)
+build-variant variant:
+    python tools/build.py --variant {{variant}}
+
 # Build desktop theme only (qbtheme bundle)
 build-desktop:
     python tools/build.py --desktop-only
