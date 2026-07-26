@@ -1,6 +1,7 @@
 # Build artifacts
 *.qbtheme
 resources.qrc
+aqtinstall.log
 
 # Python
 __pycache__/
