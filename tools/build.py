@@ -316,6 +316,12 @@ progress::-webkit-progress-value {{
   border-radius: var(--radius);
 }}
 """
+    out_dir = os.path.join(ROOT, "src", "webui")
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "iriel-webui.css")
+    with open(out_path, "w") as f:
+        f.write(css)
+    print(f"Generated: {out_path}")
     return css
 
 
