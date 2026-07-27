@@ -7,6 +7,8 @@
 import json
 import os
 import argparse
+import glob as _glob
+import shutil
 import subprocess
 import sys
 
@@ -329,6 +331,32 @@ progress::-webkit-progress-value {{
     print(f"Generated: {out_path}")
 
 
+def _find_rcc():
+    def _try(path):
+        try:
+            return subprocess.run([path, "--version"], capture_output=True).returncode == 0
+        except (FileNotFoundError, OSError):
+            return False
+
+    # Bundled alongside this script
+    for name in ["rcc.exe", "rcc"]:
+        path = os.path.join(ROOT, "tools", "rcc", name)
+        if os.path.isfile(path) and _try(path):
+            return path
+    # PATH
+    for name in ["rcc", "rcc.exe"]:
+        path = shutil.which(name)
+        if path and _try(path):
+            return path
+    # Common Qt installation directories
+    for qt_root in filter(None, [os.environ.get("Qt6_DIR", ""), "C:\\Qt6", "C:\\Qt"]):
+        if os.path.isdir(qt_root):
+            for path in _glob.glob(os.path.join(qt_root, "*", "*", "bin", "rcc*")):
+                if os.path.isfile(path) and _try(path):
+                    return path
+    return None
+
+
 def build_qbtheme():
     base_dir = os.path.join(ROOT, "src", "desktop")
     style = os.path.join(base_dir, "stylesheet.qss")
@@ -341,6 +369,7 @@ def build_qbtheme():
             print(f"ERROR: {label} not found: {path}")
             return 1
 
+    rcc_path = _find_rcc()
     cmd = [
         sys.executable,
         os.path.join(ROOT, "tools", "make-resource.py"),
@@ -350,6 +379,8 @@ def build_qbtheme():
         "-icons-dir", icons_dir,
         "-config", config_file,
     ]
+    if rcc_path:
+        cmd += ["-rcc-path", rcc_path]
     result = subprocess.run(cmd)
     if result.returncode == 0:
         print(f"Generated: {output}")

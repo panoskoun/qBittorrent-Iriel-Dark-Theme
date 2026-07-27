@@ -13,7 +13,6 @@ import argparse
 import glob
 import fnmatch
 import os
-import re
 import subprocess
 import sys
 
@@ -28,7 +27,7 @@ def all_files(glob_pattern):
     return results
 
 
-def build_qbtheme(output, style, base_dir, icons_dir, config_file, files, dir_prefix):
+def build_qbtheme(output, style, base_dir, icons_dir, config_file, files, dir_prefix, rcc_path=None):
     base_dir = os.path.abspath(base_dir)
     output = os.path.abspath(output)
 
@@ -74,15 +73,29 @@ def build_qbtheme(output, style, base_dir, icons_dir, config_file, files, dir_pr
         rcc.write('\t</qresource>\n')
         rcc.write('</RCC>\n')
 
-    rcc_bin = None
-    for candidate in ["rcc", "rcc.exe"]:
-        try:
-            result = subprocess.run([candidate, "--version"], capture_output=True)
-            if result.returncode == 0:
+    rcc_bin = rcc_path
+    if rcc_bin:
+        if not os.path.isfile(rcc_bin):
+            print(f"WARNING: specified rcc not found: {rcc_bin}")
+            rcc_bin = None
+    # Check for bundled rcc alongside this script
+    if not rcc_bin:
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        for name in ["rcc.exe", "rcc"]:
+            candidate = os.path.join(script_dir, "rcc", name)
+            if os.path.isfile(candidate):
                 rcc_bin = candidate
                 break
-        except FileNotFoundError:
-            continue
+    # Fall back to PATH
+    if not rcc_bin:
+        for candidate in ["rcc", "rcc.exe"]:
+            try:
+                result = subprocess.run([candidate, "--version"], capture_output=True)
+                if result.returncode == 0:
+                    rcc_bin = candidate
+                    break
+            except FileNotFoundError:
+                continue
 
     if not rcc_bin:
         print("ERROR: rcc not found. Install Qt6 or ensure rcc is in PATH.")
@@ -108,13 +121,14 @@ def main():
     parser.add_argument("-icons-dir", type=str, dest="iconsDir", default="", help="Icons directory")
     parser.add_argument("-dir-prefix", type=str, default="", dest="dirPrefix", help="Resource prefix")
     parser.add_argument("-config", type=str, dest="configFile", default=None, help="config.json file")
+    parser.add_argument("-rcc-path", type=str, dest="rccPath", default=None, help="Path to rcc binary")
     parser.add_argument("-find-files", action="store_true", dest="findFiles", help="Find files referenced in QSS")
     parser.add_argument("files", metavar="files", type=str, nargs="*", default=["*"], help="Files to include")
 
     args = parser.parse_args()
     sys.exit(build_qbtheme(
         args.output, args.style, args.baseDir, args.iconsDir,
-        args.configFile, args.files, args.dirPrefix
+        args.configFile, args.files, args.dirPrefix, args.rccPath
     ))
 
 
