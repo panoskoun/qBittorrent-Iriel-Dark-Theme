@@ -2,11 +2,7 @@
 build:
     python tools/build.py
 
-# Build with accent variant (blue, green, purple, orange, red)
-build-variant variant:
-    python tools/build.py --variant {{variant}}
-
-# Build desktop theme only (qbtheme bundle)
+# Build desktop config.json only
 build-desktop:
     python tools/build.py --desktop-only
 
@@ -15,11 +11,11 @@ build-webui:
     python tools/build.py --webui-only
 
 # Build .qbtheme bundle (requires rcc)
-qbtheme:
+qbtheme: build
     python tools/build.py --qbtheme-only
 
-# Build everything including qbtheme
-all: build qbtheme
+# Build everything including .qbtheme
+all: qbtheme
 
 # Clean build artifacts
 clean:

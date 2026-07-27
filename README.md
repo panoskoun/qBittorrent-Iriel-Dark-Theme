@@ -56,16 +56,14 @@ sub_filter_once on;
 
 ```bash
 just build       # Generate config.json and WebUI CSS from tokens
-just build-variant blue   # Build with a specific accent variant (blue, green, purple, orange, red)
 just qbtheme     # Build .qbtheme bundle (requires rcc)
-just all         # Full build
+just all         # Full build (config.json + WebUI CSS + .qbtheme)
 ```
 
 Or manually:
 
 ```bash
 python tools/build.py
-python tools/build.py --variant green
 ```
 
 ### Project Structure

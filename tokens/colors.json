@@ -2,39 +2,6 @@
   "name": "Iriel Dark",
   "version": "1.0.0",
   "description": "Vercel Geist-inspired dark theme for qBittorrent",
-  "defaultVariant": "blue",
-  "variants": {
-    "blue": {
-      "accent": {
-        "blue": "#0070f3",
-        "blueSoft": "#0047a1"
-      }
-    },
-    "green": {
-      "accent": {
-        "blue": "#3fb950",
-        "blueSoft": "#238636"
-      }
-    },
-    "purple": {
-      "accent": {
-        "blue": "#bc8cff",
-        "blueSoft": "#8b5cf6"
-      }
-    },
-    "orange": {
-      "accent": {
-        "blue": "#d29922",
-        "blueSoft": "#9e6a03"
-      }
-    },
-    "red": {
-      "accent": {
-        "blue": "#f85149",
-        "blueSoft": "#da3633"
-      }
-    }
-  },
   "palette": {
     "background": {
       "100": "#0a0a0a",

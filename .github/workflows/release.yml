@@ -18,13 +18,8 @@ jobs:
         with:
           version: "6.6"
           modules: "qtbase"
-      - name: Build all variants
-        run: |
-          python tools/build.py --variant blue
-          python tools/build.py --variant green
-          python tools/build.py --variant purple
-          python tools/build.py --variant orange
-          python tools/build.py --variant red
+      - name: Build theme
+        run: python tools/build.py --qbtheme-only
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:

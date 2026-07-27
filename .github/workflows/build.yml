@@ -9,9 +9,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        variant: [blue, green, purple, orange, red]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,11 +20,11 @@ jobs:
           version: "6.6"
           modules: "qtbase"
       - name: Generate theme files
-        run: python tools/build.py --variant ${{ matrix.variant }}
+        run: python tools/build.py --qbtheme-only
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: iriel-theme-${{ matrix.variant }}
+          name: iriel-theme
           path: |
             iriel.qbtheme
             src/webui/iriel-webui.css
