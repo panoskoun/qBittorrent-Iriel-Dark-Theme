@@ -115,7 +115,7 @@ def generate_webui_css(tokens):
   --orange: {p['semantic']['orange']};
   --red: {p['semantic']['red']};
   --purple: {p['semantic']['purple']};
-  --radius: 6px;
+  --radius: 0;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }}
@@ -272,25 +272,22 @@ input::placeholder {{
 /* ===== Progress Bar ===== */
 progress, [class*="Progress"] {{
   background-color: var(--gray-100);
-  border-radius: 3px;
   height: 6px;
 }}
 
 progress::-webkit-progress-bar {{
   background-color: var(--gray-100);
-  border-radius: 3px;
 }}
 
 progress::-webkit-progress-value {{
   background-color: var(--accent-blue);
-  border-radius: 3px;
 }}
 
 /* ===== Modal / Dialog ===== */
 .modal, [class*="Modal"], [class*="Dialog"] {{
   background-color: var(--bg-100);
   border: 1px solid var(--gray-300);
-  border-radius: 8px;
+
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }}
 
