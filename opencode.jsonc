@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "supericons": {
+      "type": "local",
+      "command": ["cmd.exe", "/c", "npx", "-y", "@supericons/mcp@latest"],
+      "enabled": true
+    }
+  }
+}
