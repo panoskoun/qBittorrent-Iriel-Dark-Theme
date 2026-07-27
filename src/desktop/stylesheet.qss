@@ -104,7 +104,7 @@ QTreeView {
 }
 
 QTreeView::item {
-    padding: 4px 8px;
+    padding: 4px 12px;
     border-bottom: 1px solid #1a1a1a;
     min-height: 28px;
 }
@@ -122,8 +122,7 @@ QHeaderView::section {
     background-color: #0a0a0a;
     border: none;
     border-bottom: 1px solid #292929;
-    border-right: 1px solid #1f1f1f;
-    padding: 6px 8px;
+    padding: 6px 12px;
     color: #a1a1a1;
     font-weight: 600;
     font-size: 12px;
@@ -279,14 +278,14 @@ QProgressBar {
     border: 1px solid #292929;
     border-radius: 4px;
     text-align: center;
-    color: #a1a1a1;
+    color: #ededed;
     font-size: 11px;
-    min-height: 16px;
+    min-height: 20px;
 }
 
 QProgressBar::chunk {
     background-color: #0070f3;
-    border-radius: 3px;
+    border-radius: 4px;
 }
 
 /* ===== Checkbox & Radio ===== */

@@ -270,18 +270,18 @@ input::placeholder {{
 /* ===== Progress Bar ===== */
 progress, [class*="Progress"] {{
   background-color: var(--gray-100);
-  border-radius: 2px;
-  height: 4px;
+  border-radius: 3px;
+  height: 6px;
 }}
 
 progress::-webkit-progress-bar {{
   background-color: var(--gray-100);
-  border-radius: 2px;
+  border-radius: 3px;
 }}
 
 progress::-webkit-progress-value {{
   background-color: var(--accent-blue);
-  border-radius: 2px;
+  border-radius: 3px;
 }}
 
 /* ===== Modal / Dialog ===== */
