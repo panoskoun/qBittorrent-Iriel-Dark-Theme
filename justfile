@@ -19,4 +19,4 @@ all: qbtheme
 
 # Clean build artifacts
 clean:
-    rm -f iriel.qbtheme src/desktop/config.json src/webui/iriel-webui.css resources.qrc
+    rm -f dist/iriel.qbtheme dist/config.json dist/iriel-webui.css src/desktop/resources.qrc

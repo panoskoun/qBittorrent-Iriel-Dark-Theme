@@ -73,16 +73,17 @@ iriel/
 ├── tokens/               # Color tokens (single source of truth)
 │   └── colors.json
 ├── src/
-│   ├── desktop/          # Desktop theme files
+│   ├── desktop/          # Desktop theme source files
 │   │   ├── stylesheet.qss
-│   │   ├── config.json
 │   │   └── icons/        # SVG icon set (sourced from supericons.dev)
-│   └── webui/            # WebUI theme
-│       └── iriel-webui.css
+├── dist/                 # Build outputs (generated, not tracked)
+│   ├── config.json
+│   ├── iriel-webui.css
+│   └── iriel.qbtheme
 ├── tools/                # Build tooling
 │   ├── build.py
 │   ├── make-resource.py
-│   └── rcc/                 # Qt6 rcc binary (bundled for portability)
+│   └── rcc/              # Qt6 rcc binary (bundled for portability)
 ├── screenshots/
 ├── .github/workflows/    # CI/CD
 ├── justfile              # Build automation

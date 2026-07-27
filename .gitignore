@@ -1,7 +1,12 @@
 # Build artifacts
+dist/
 *.qbtheme
 resources.qrc
 aqtinstall.log
+
+# Old generated files (now in dist/ — kept for history)
+src/desktop/config.json
+src/webui/iriel-webui.css
 
 # Python
 __pycache__/

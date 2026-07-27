@@ -24,6 +24,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            iriel.qbtheme
-            src/webui/iriel-webui.css
+            dist/iriel.qbtheme
+            dist/iriel-webui.css
           generate_release_notes: true

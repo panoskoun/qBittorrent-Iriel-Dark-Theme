@@ -26,5 +26,5 @@ jobs:
         with:
           name: iriel-theme
           path: |
-            iriel.qbtheme
-            src/webui/iriel-webui.css
+            dist/iriel.qbtheme
+            dist/iriel-webui.css

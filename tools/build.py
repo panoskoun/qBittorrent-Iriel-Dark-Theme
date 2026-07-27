@@ -80,7 +80,7 @@ def generate_config_json(tokens):
         }
     }
 
-    out_dir = os.path.join(ROOT, "src", "desktop")
+    out_dir = os.path.join(ROOT, "dist")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "config.json")
     with open(out_path, "w") as f:
@@ -321,7 +321,7 @@ progress::-webkit-progress-value {{
   border-radius: var(--radius);
 }}
 """
-    out_dir = os.path.join(ROOT, "src", "webui")
+    out_dir = os.path.join(ROOT, "dist")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "iriel-webui.css")
     with open(out_path, "w") as f:
@@ -333,8 +333,8 @@ def build_qbtheme():
     base_dir = os.path.join(ROOT, "src", "desktop")
     style = os.path.join(base_dir, "stylesheet.qss")
     icons_dir = os.path.join(base_dir, "icons")
-    config_file = os.path.join(base_dir, "config.json")
-    output = os.path.join(ROOT, "iriel.qbtheme")
+    config_file = os.path.join(ROOT, "dist", "config.json")
+    output = os.path.join(ROOT, "dist", "iriel.qbtheme")
 
     for path, label in [(style, "stylesheet"), (config_file, "config.json"), (icons_dir, "icons directory")]:
         if not os.path.exists(path):
