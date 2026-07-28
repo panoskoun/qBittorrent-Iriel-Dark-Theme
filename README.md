@@ -18,6 +18,8 @@ A dark theme for [qBittorrent](https://www.qbittorrent.org/) inspired by [Vercel
 
 For the intended look, install the [Geist](https://github.com/vercel/geist-font) typeface by Vercel.
 
+Development tooling and build scripts are on the [`develop`](https://github.com/panoskoun/qBittorrent-Iriel-Dark-Theme/tree/develop) branch.
+
 ## Credits
 
 - **Icons** sourced from [Supericons](https://supericons.dev) (Lucide, Material, Tabler icon sets)
