@@ -1,11 +1,4 @@
-![Iriel](screenshots/preview.png)
-
-<p>
-  <a href="https://github.com/panoskoun/qBittorrent-Iriel-Dark-Theme/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat" alt="License"></a>
-  <a href="https://github.com/panoskoun/qBittorrent-Iriel-Dark-Theme"><img src="https://img.shields.io/badge/qBittorrent-4.6%2B-0070f3?style=flat" alt="qBittorrent"></a>
-  <a href="https://github.com/panoskoun/qBittorrent-Iriel-Dark-Theme"><img src="https://img.shields.io/badge/Qt-6-41cd52?style=flat" alt="Qt"></a>
-  <a href="https://github.com/panoskoun/qBittorrent-Iriel-Dark-Theme"><img src="https://img.shields.io/badge/version-1.0.0-ededed?style=flat" alt="Version"></a>
-</p>
+![Iriel](https://raw.githubusercontent.com/panoskoun/qBittorrent-Iriel-Dark-Theme/master/screenshots/preview.png)
 
 A dark theme for [qBittorrent](https://www.qbittorrent.org/) inspired by [Vercel's Geist](https://vercel.com/geist) design system.
 
@@ -17,8 +10,6 @@ A dark theme for [qBittorrent](https://www.qbittorrent.org/) inspired by [Vercel
 4. Click **Apply** and **restart** qBittorrent
 
 For the intended look, install the [Geist](https://github.com/vercel/geist-font) typeface by Vercel.
-
-Development tooling and build scripts are on the [`develop`](https://github.com/panoskoun/qBittorrent-Iriel-Dark-Theme/tree/develop) branch.
 
 ## Credits
 

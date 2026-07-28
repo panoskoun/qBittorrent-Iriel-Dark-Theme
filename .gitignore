@@ -1,11 +1,6 @@
 # Build artifacts
-dist/
-*.qbtheme
-resources.qrc
-aqtinstall.log
-
-# WebUI CSS is generated
-src/webui/iriel-webui.css
+dist/config.json
+dist/iriel-webui.css
 
 # Python
 __pycache__/
@@ -14,20 +9,3 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-
-# Development / tooling config
-.editorconfig
-.kilo/
-.opencode/
-.superpowers/
-.github/
-AGENTS.md
-justfile
-opencode.jsonc
-docs/
-tools/
-tokens/
