@@ -1,6 +1,20 @@
-# Build artifacts
-dist/config.json
-dist/iriel-webui.css
+# Development files
+dist/
+screenshots/
+tools/
+tokens/
+docs/
+src/
+AGENTS.md
+justfile
+opencode.jsonc
+.editorconfig
+.gitattributes
+.github/
+.kilo/
+.opencode/
+.superpowers/
+aqtinstall.log
 
 # Python
 __pycache__/

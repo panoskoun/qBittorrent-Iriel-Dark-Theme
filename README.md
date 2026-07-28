@@ -1,4 +1,4 @@
-![Iriel](https://raw.githubusercontent.com/panoskoun/qBittorrent-Iriel-Dark-Theme/master/screenshots/preview.png)
+![Iriel](https://raw.githubusercontent.com/panoskoun/qBittorrent-Iriel-Dark-Theme/v1.0.0/screenshots/preview.png)
 
 A dark theme for [qBittorrent](https://www.qbittorrent.org/) inspired by [Vercel's Geist](https://vercel.com/geist) design system.
 
