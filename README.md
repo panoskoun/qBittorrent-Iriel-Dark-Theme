@@ -1,5 +1,12 @@
 ![Iriel](https://raw.githubusercontent.com/panoskoun/qBittorrent-Iriel-Dark-Theme/v1.0.0/screenshots/preview.png)
 
+<p>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat" alt="License"></a>
+  <a href="#"><img src="https://img.shields.io/badge/qBittorrent-4.6%2B-0070f3?style=flat" alt="qBittorrent"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Qt-6-41cd52?style=flat" alt="Qt"></a>
+  <a href="#"><img src="https://img.shields.io/badge/version-1.0.0-ededed?style=flat" alt="Version"></a>
+</p>
+
 A dark theme for [qBittorrent](https://www.qbittorrent.org/) inspired by [Vercel's Geist](https://vercel.com/geist) design system.
 
 ## Installation
