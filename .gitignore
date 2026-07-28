@@ -18,3 +18,16 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Development / tooling config
+.editorconfig
+.kilo/
+.opencode/
+.superpowers/
+.github/
+AGENTS.md
+justfile
+opencode.jsonc
+docs/
+tools/
+tokens/
