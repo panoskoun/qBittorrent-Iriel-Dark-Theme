@@ -15,6 +15,8 @@ opencode.jsonc
 .opencode/
 .superpowers/
 aqtinstall.log
+*.qbtheme
+!iriel.qbtheme
 
 # Python
 __pycache__/
