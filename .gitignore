@@ -4,8 +4,7 @@ dist/
 resources.qrc
 aqtinstall.log
 
-# Old generated files (now in dist/ — kept for history)
-src/desktop/config.json
+# WebUI CSS is generated into dist/
 src/webui/iriel-webui.css
 
 # Python

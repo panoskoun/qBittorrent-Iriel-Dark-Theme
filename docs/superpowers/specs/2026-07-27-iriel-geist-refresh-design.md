@@ -125,12 +125,41 @@ The Geist font files are not bundled — the stack falls back gracefully to syst
 
 ---
 
+---
+
+## 4. Borders
+
+Add `1px solid` borders to interactive input/button widgets using Geist border colors. Interactive widgets get a visible boundary; container/structural elements stay borderless.
+
+### Rules
+
+- **Default border:** `1px solid #333333` (gray-400)
+- **Hover border:** `1px solid #454545` (gray-500)
+- Only on widgets with a visible `background-color` backdrop
+- Pushes content inward by 1px — existing padding accounts for this
+
+### Elements to receive border
+
+| Selector | Default | Hover | Focus |
+|----------|---------|-------|-------|
+| QLineEdit, QSpinBox, QDoubleSpinBox | `#333333` | `#454545` | — |
+| QComboBox | `#333333` | `#454545` | — |
+| QTextEdit, QPlainTextEdit | `#333333` | — | — |
+| QPushButton:default (pressed/active state) | `#333333` | — | — |
+| QPushButton:hover (non-default) | — | `#454545` | — |
+
+### Stay borderless
+
+QToolBar, QMenuBar, QMenu, QTabBar, QStatusBar, QTreeView, QTableView, QListView, QHeaderView, QDialog, QToolTip, QDockWidget, QSplitter, QSizeGrip, QProgressBar, QSlider, QCheckBox::indicator (has own border).
+
+---
+
 ## Implementation Order
 
-1. Update `tokens/colors.json` (gray-400 + gray-alpha)
-2. Regenerate `src/desktop/config.json` via `build.py`
-3. Update `src/desktop/stylesheet.qss` font-family and font-size values
-4. Add border-radius to QSS elements
+1. ~~Update tokens/colors.json (gray-400 + gray-alpha)~~ ✓
+2. ~~Regenerate src/desktop/config.json~~ ✓
+3. ~~Update stylesheet.qss typography + border-radius~~ ✓
+4. Add border to interactive widgets in stylesheet.qss
 5. Rebuild `.qbtheme` via `build.py --qbtheme-only`
 
 ---

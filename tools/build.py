@@ -78,7 +78,12 @@ def generate_config_json(tokens):
             "TransferList.ForcedUploading": accent["blue"],
             "TransferList.DownloadingMetadata": p["semantic"]["green"],
             "TransferList.Allocating": p["semantic"]["purple"],
-            "TransferList.CheckingResumeData": p["semantic"]["purple"]
+            "TransferList.CheckingResumeData": p["semantic"]["purple"],
+            "PiecesBar.Border": "#050505",
+            "PiecesBar.Piece": "#0070f3",
+            "PiecesBar.PartialPiece": "#2a5a8f",
+            "PiecesBar.MissingPiece": "#121212",
+            "ProgressBar": "#0070f3"
         }
     }
 

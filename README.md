@@ -1,115 +1,28 @@
-# Iriel — Vercel Geist Dark Theme for qBittorrent
+![Iriel](screenshots/preview.png)
 
-A dark theme for [qBittorrent](https://www.qbittorrent.org/) inspired by Vercel's Geist design system. Available for both the desktop Qt client and WebUI.
+<p>
+  <a href="https://github.com/panoskoun/qBittorrent-Iriel-Dark-Theme/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat" alt="License"></a>
+  <a href="https://github.com/panoskoun/qBittorrent-Iriel-Dark-Theme"><img src="https://img.shields.io/badge/qBittorrent-4.6%2B-0070f3?style=flat" alt="qBittorrent"></a>
+  <a href="https://github.com/panoskoun/qBittorrent-Iriel-Dark-Theme"><img src="https://img.shields.io/badge/Qt-6-41cd52?style=flat" alt="Qt"></a>
+  <a href="https://github.com/panoskoun/qBittorrent-Iriel-Dark-Theme"><img src="https://img.shields.io/badge/version-1.0.0-ededed?style=flat" alt="Version"></a>
+</p>
 
-## Preview
-
-[Screenshots coming soon](screenshots/)
-
-## Features
-
-- **Desktop client** — Full `.qbtheme` bundle with QSS stylesheet and Qt palette config
-- **WebUI** — Standalone CSS for browser-based interface
-- **Vercel Geist palette** — Faithful to the Geist dark color system with adjustments for readability
-- **Single source of truth** — `tokens/colors.json` drives both desktop and WebUI themes
+A dark theme for [qBittorrent](https://www.qbittorrent.org/) inspired by [Vercel's Geist](https://vercel.com/geist) design system.
 
 ## Installation
 
-### Desktop Client
-
-1. Download `iriel.qbtheme` from the [latest release](https://github.com/YOUR_USER/iriel/releases/latest)
+1. Download `iriel.qbtheme` from the [latest release](https://github.com/panoskoun/qBittorrent-Iriel-Dark-Theme/releases/latest)
 2. Open qBittorrent → **Tools** → **Preferences** → **Behaviour**
-3. Check **"Use custom UI Theme"** and select the downloaded `.qbtheme` file
+3. Check **"Use custom UI Theme"** and select the `.qbtheme` file
 4. Click **Apply** and **restart** qBittorrent
 
-### WebUI
+For the intended look, install the [Geist](https://github.com/vercel/geist-font) typeface by Vercel.
 
-#### Via Docker (linuxserver image)
+## Credits
 
-```yaml
-environment:
-  - DOCKER_MODS=ghcr.io/themepark-dev/theme.park:qbittorrent
-  - TP_THEME=iriel
-```
-
-#### Via Stylus (browser extension)
-
-1. Install [Stylus](https://add0n.com/stylus.html)
-2. Create a new style for your qBittorrent WebUI domain
-3. Paste the contents of `iriel-webui.css`
-
-#### Via Reverse Proxy Subfilter
-
-```nginx
-sub_filter '</body>' '<link rel="stylesheet" type="text/css" href="/path/to/iriel-webui.css"></body>';
-sub_filter_once on;
-```
-
-## Building from Source
-
-### Prerequisites
-
-- Python 3.10+
-- Qt6 `rcc` (for .qbtheme bundle — optional, only needed for desktop theme)
-
-### Build Commands
-
-```bash
-just build       # Generate config.json and WebUI CSS from tokens
-just qbtheme     # Build .qbtheme bundle (requires rcc)
-just all         # Full build (config.json + WebUI CSS + .qbtheme)
-```
-
-Or manually:
-
-```bash
-python tools/build.py
-```
-
-### Project Structure
-
-```
-iriel/
-├── tokens/               # Color tokens (single source of truth)
-│   └── colors.json
-├── src/
-│   ├── desktop/          # Desktop theme source files
-│   │   ├── stylesheet.qss
-│   │   └── icons/        # SVG icon set (sourced from supericons.dev)
-├── dist/                 # Build outputs (generated, not tracked)
-│   ├── config.json
-│   ├── iriel-webui.css
-│   └── iriel.qbtheme
-├── tools/                # Build tooling
-│   ├── build.py
-│   ├── make-resource.py
-│   └── rcc/              # Qt6 rcc binary (bundled for portability)
-├── screenshots/
-├── .github/workflows/    # CI/CD
-├── justfile              # Build automation
-└── README.md
-```
-
-## Color Palette
-
-| Token | Color | Usage |
-|-------|-------|-------|
-| `bg-100` | `#0a0a0a` | Main background |
-| `bg-200` | `#000000` | Deep panels |
-| `gray-100` | `#1a1a1a` | Card surfaces |
-| `gray-300` | `#292929` | Borders |
-| `gray-500` | `#454545` | Icon defaults |
-| `gray-900` | `#a1a1a1` | Secondary text |
-| `gray-1000` | `#ededed` | Primary text |
-| `blue` | `#0070f3` | Accent / links |
-| `green` | `#3fb950` | Downloading |
-| `orange` | `#d29922` | Warning |
-| `red` | `#f85149` | Error |
-| `purple` | `#bc8cff` | Checking/Queued |
-
-## Development
-
-See [maintenance skills](.opencode/skills/) for detailed workflows.
+- **Icons** sourced from [Supericons](https://supericons.dev) (Lucide, Material, Tabler icon sets)
+- **Geist** typeface by Vercel ([OFL-1.1](https://github.com/vercel/geist-font/blob/main/LICENSE.txt))
+- **qBittorrent** theme engine based on [qbt-theme](https://github.com/jagannatharjun/qbt-theme) ([MIT](https://github.com/jagannatharjun/qbt-theme/blob/master/LICENSE))
 
 ## License
 

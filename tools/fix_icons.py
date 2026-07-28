@@ -28,7 +28,7 @@ COLOR_MAP = {
     'task-reject': '#f85149',         # red - reject
     'torrent-start': '#3fb950',       # green - start
     'torrent-start-forced': '#d29922', # orange - forced
-    'torrent-stop': '#f85149',        # red - stop
+    'torrent-stop': '#f59e0b',        # amber - stop
     'tracker-error': '#f85149',       # red - tracker error
     'tracker-warning': '#d29922',     # orange - tracker warning
     'trackerless': '#8b949e',         # gray - no tracker

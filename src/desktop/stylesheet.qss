@@ -29,6 +29,7 @@ QMenuBar::item {
 
 QMenuBar::item:selected {
     background-color: #111111;
+    border-radius: 4px;
 }
 
 QMenu {
@@ -94,11 +95,13 @@ QPushButton::menu-indicator {
 QToolButton:hover {
     background-color: #111111;
     color: #ededed;
+    border-radius: 4px;
 }
 
 QToolButton:checked {
     background-color: #1e1e1e;
     color: #2a2a2a;
+    border-radius: 4px;
 }
 
 /* ===== Status Bar ===== */
@@ -106,10 +109,23 @@ QStatusBar {
     background-color: #050505;
     color: #858585;
     font-size: 12px;
+    spacing: 0px;
 }
 
 QStatusBar::item {
     border: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Force all QFrame separators inside status bar to be completely invisible */
+QStatusBar QFrame {
+    background: transparent;
+    border: none;
+    qproperty-frameShape: 0;
+    qproperty-frameShadow: 0;
+    min-width: 0px;
+    max-width: 0px;
 }
 
 /* ===== Transfer List (Tree View) ===== */
@@ -218,6 +234,8 @@ QTabBar::tab {
 QTabBar::tab:selected {
     color: #ffffff;
     border-bottom: 2px solid #ffffff;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
 }
 
 QTabBar::tab:hover:!selected {
@@ -237,6 +255,7 @@ QPushButton {
 
 QPushButton:hover {
     background-color: #111111;
+    border: 1px solid #454545;
     border-radius: 4px;
 }
 
@@ -252,6 +271,7 @@ QPushButton:disabled {
 QPushButton:default {
     background-color: #2a2a2a;
     color: #ffffff;
+    border: 1px solid #333333;
     border-radius: 4px;
 }
 
@@ -262,12 +282,16 @@ QPushButton:default:hover {
 /* ===== Input Fields ===== */
 QLineEdit, QSpinBox, QDoubleSpinBox {
     background-color: #121212;
-    border: none;
+    border: 1px solid #333333;
     border-radius: 4px;
     padding: 4px 8px;
     color: #ededed;
     font-size: 14px;
     min-height: 24px;
+}
+
+QLineEdit:hover, QSpinBox:hover, QDoubleSpinBox:hover {
+    border-color: #454545;
 }
 
 /* ===== SpinBox ===== */
@@ -281,22 +305,29 @@ QAbstractSpinBox::up-button, QAbstractSpinBox::down-button {
 QProgressBar {
     background-color: #121212;
     text-align: center;
+    border: none;
     border-radius: 6px;
 }
 
 QProgressBar::chunk {
+    background-color: #0070f3;
     border-radius: 6px;
+    margin: 0;
 }
 
 /* ===== ComboBox ===== */
 QComboBox {
     background-color: #111111;
-    border: none;
+    border: 1px solid #333333;
     border-radius: 4px;
     padding: 4px 8px;
     color: #ededed;
     font-size: 14px;
     min-height: 24px;
+}
+
+QComboBox:hover {
+    border-color: #454545;
 }
 
 QComboBox::drop-down {
@@ -325,6 +356,7 @@ QCheckBox::indicator, QRadioButton::indicator {
     width: 12px;
     height: 12px;
     border: 1px solid #1e1e1e;
+    border-radius: 2px;
 }
 
 QCheckBox::indicator:checked, QRadioButton::indicator:checked {
@@ -342,6 +374,7 @@ QAbstractItemView::indicator {
     height: 12px;
     border: 1px solid #1e1e1e;
     background: #121212;
+    border-radius: 2px;
 }
 
 QAbstractItemView::indicator:checked {
@@ -395,6 +428,20 @@ QSlider::sub-page:horizontal, QSlider::add-page:vertical {
     border-radius: 2px;
 }
 
+/* ===== Pieces bars ===== */
+/* groupBar is a QWidget container around PiecesBar widgets in the properties panel */
+#groupBar {
+    border: none;
+    background: transparent;
+}
+
+/* PiecesBar custom widget — suppress any inherited background/fill so only
+   the QPainter-drawn content appears (fragments, pieces, availability) */
+PiecesBar {
+    background: transparent;
+    border: none;
+}
+
 /* ===== Group Box ===== */
 QGroupBox {
     border: none;
@@ -413,7 +460,7 @@ QGroupBox::title {
 /* ===== Text & Log Views ===== */
 QTextEdit, QPlainTextEdit {
     background-color: #121212;
-    border: none;
+    border: 1px solid #333333;
     border-radius: 4px;
     color: #ededed;
 }
@@ -448,7 +495,7 @@ QTableView::item:hover:!selected, QListView::item:hover:!selected {
 /* ===== Frame Separators ===== */
 QFrame[frameShape="4"], QFrame[frameShape="5"] {
     border: none;
-    background: #1e1e1e;
+    background: transparent;
 }
 
 QFrame[frameShape="4"] {
